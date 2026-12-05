@@ -4,176 +4,171 @@
   "name": "HomeLink",
   "description": {
     "en": "Vehicle HomeLink buttons: garage and gate opening events",
-    "fr": "Intégration HomeLink pour Gladys Assistant.",
-    "de": "HomeLink-Integration für Gladys Assistant.",
-    "es": "Integración de HomeLink para Gladys Assistant."
+    "fr": "Boutons HomeLink du véhicule : événements d’ouverture garage et portail",
+    "de": "HomeLink-Tasten im Fahrzeug: Ereignisse für Garagentor und Einfahrt",
+    "es": "Botones HomeLink del vehículo: eventos de apertura de garaje y portón"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-homelink:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-homelink/main/cover.png",
-  "categories": ["lighting", "security"],
-  "transports": ["local", "cloud"],
+  "categories": ["security"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with your HomeLink account (Gentex). Each press of a vehicle button becomes a Gladys event.",
+        "fr": "Connectez-vous avec votre compte HomeLink (Gentex). Chaque appui sur un bouton du véhicule devient un événement Gladys.",
+        "de": "Melden Sie sich mit Ihrem HomeLink-Konto (Gentex) an. Jeder Tastendruck im Fahrzeug wird zu einem Gladys-Ereignis.",
+        "es": "Inicia sesión con tu cuenta HomeLink (Gentex). Cada pulsación de un botón del vehículo se convierte en un evento de Gladys."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/gentex_homelink/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Account email",
+        "fr": "E-mail du compte",
+        "de": "E-Mail des Kontos",
+        "es": "Correo de la cuenta"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "required": true
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "button_pressed",
+      "label": {
+        "en": "HomeLink button pressed",
+        "fr": "Bouton HomeLink pressé",
+        "de": "HomeLink-Taste gedrückt",
+        "es": "Botón HomeLink pulsado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A HomeLink button was pressed in the vehicle (garage, gate).",
+        "fr": "Un bouton HomeLink a été pressé dans le véhicule (garage, portail).",
+        "de": "Eine HomeLink-Taste wurde im Fahrzeug gedrückt (Garage, Tor).",
+        "es": "Se pulsó un botón HomeLink en el vehículo (garaje, portón)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Button",
+            "fr": "Bouton",
+            "de": "Taste",
+            "es": "Botón"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "button",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Button number",
+            "fr": "Numéro du bouton",
+            "de": "Tastennummer",
+            "es": "Número de botón"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "check_connection",
+      "label": {
+        "en": "Check the HomeLink cloud",
+        "fr": "Vérifier le cloud HomeLink",
+        "de": "HomeLink-Cloud prüfen",
+        "es": "Comprobar la nube HomeLink"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Reports whether the HomeLink cloud link is up.",
+        "fr": "Indique si la liaison avec le cloud HomeLink est active.",
+        "de": "Meldet, ob die Verbindung zur HomeLink-Cloud besteht.",
+        "es": "Indica si el enlace con la nube HomeLink está activo."
       },
       "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "connected",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Connected",
+            "fr": "Connecté",
+            "de": "Verbunden",
+            "es": "Conectado"
+          }
+        },
+        {
+          "key": "last_press_count",
+          "type": "number",
+          "label": {
+            "en": "Buttons pressed since start",
+            "fr": "Boutons pressés depuis le démarrage",
+            "de": "Seit Start gedrückte Tasten",
+            "es": "Botones pulsados desde el inicio"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "homelink_status",
+      "label": {
+        "en": "HomeLink status",
+        "fr": "État HomeLink",
+        "de": "HomeLink-Status",
+        "es": "Estado HomeLink"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Cloud connection and last press of each button.",
+        "fr": "Connexion au cloud et dernier appui de chaque bouton.",
+        "de": "Cloud-Verbindung und letzter Druck jeder Taste.",
+        "es": "Conexión a la nube y última pulsación de cada botón."
+      },
+      "icon": "activity"
     }
   ]
 }

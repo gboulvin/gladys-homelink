@@ -12,6 +12,15 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the HomeLink integration, created from the Gladys JavaScript template.
+- Three HomeLink button devices (click state), the `button_pressed` scene trigger, the `check_connection` scene action and the `homelink_status` dashboard widget.
+- Manifest and documentation in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- The integration is cloud-only. The Gentex cloud client is not wired yet: the integration reports "not connected" until it is.
+
+### Removed
+
+- The template demo devices, weather provider, actions and their tests.
 
 [Unreleased]: https://github.com/gboulvin/gladys-homelink/commits/main

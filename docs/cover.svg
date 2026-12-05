@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0f2a43"/>
+  <rect y="400" width="800" height="134" fill="#0a1d30"/>
+  <rect x="470" y="150" width="240" height="250" fill="#1d4468"/>
+  <polygon points="450,150 590,70 730,150" fill="#2a5a88"/>
+  <rect x="500" y="215" width="180" height="185" fill="#3a78b0"/>
+  <path d="M500 245h180M500 275h180M500 305h180M500 335h180M500 365h180" stroke="#2a5a88" stroke-width="4"/>
+  <g fill="#f5b301">
+    <circle cx="110" cy="250" r="24"/><circle cx="190" cy="250" r="24"/><circle cx="270" cy="250" r="24"/>
+  </g>
+  <rect x="60" y="215" width="260" height="70" rx="35" fill="none" stroke="#f5b301" stroke-width="6"/>
+  <g fill="none" stroke="#f5b301" stroke-width="6" stroke-linecap="round">
+    <path d="M345 235q25 15 0 30"/><path d="M370 220q40 30 0 60"/>
+  </g>
+  <text x="60" y="400" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="bold" fill="#ffffff">HomeLink</text>
+  <text x="62" y="450" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#9ec5e8">Garage &amp; gate buttons for Gladys</text>
+</svg>
