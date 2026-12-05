@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
 ### Added
 
 - Three HomeLink button devices (click state), the `button_pressed` scene trigger, the `check_connection` scene action and the `homelink_status` dashboard widget.
@@ -23,4 +25,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather provider, actions and their tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-homelink/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-homelink/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-homelink/releases/tag/v1.1.0
